@@ -76,3 +76,8 @@ northstar-churn-rollback-latency	ModelLatency	200000.0	OK
 
 ===== 11. Dashboard  (2026-11-26T20:56:16Z) =====
 NorthStar-AI-Platform	1795726418.0
+
+===== 12. After teardown: live API  (2026-11-26T21:11:50Z) =====
+endpoints:               0
+running processing jobs: 0
+northstar alarms:        0
