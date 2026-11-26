@@ -1,0 +1,78 @@
+Lab 6 monitoring evidence - account 042186225029
+
+===== 1. Endpoint, variants, data capture  (2026-11-26T20:56:08Z) =====
+{
+    "Status": "InService",
+    "Config": "northstar-churn-canary-1795578904",
+    "Variants": [
+        {
+            "Name": "champion",
+            "Weight": 9.0
+        },
+        {
+            "Name": "canary",
+            "Weight": 1.0
+        }
+    ],
+    "Capture": {
+        "EnableCapture": true,
+        "CaptureStatus": "Started",
+        "CurrentSamplingPercentage": 100,
+        "DestinationS3Uri": "s3://northstar-dev-data-042186225029/datacapture/"
+    }
+}
+
+===== 2. Captured objects per variant  (2026-11-26T20:56:08Z) =====
+champion: 1 files
+canary: 1 files
+
+===== 3. Baseline in S3  (2026-11-26T20:56:09Z) =====
+2026-11-26 12:55:45     617983 baseline.csv
+
+===== 4. Drift jobs  (2026-11-26T20:56:10Z) =====
+{
+    "Job": "nsc-evidently-1795723644",
+    "Status": "Completed",
+    "Role": "arn:aws:iam::042186225029:role/northstar-dev-ModelMonitorExecution",
+    "Instance": "ml.t3.medium",
+    "Start": 1795723683.927,
+    "End": 1795723802.722
+}
+
+===== 5. Business layer: custom metric  (2026-11-26T20:56:11Z) =====
+{
+    "Label": "ChurnAlertVolume",
+    "Datapoints": []
+}
+
+===== 6. Model layer: drift metric  (2026-11-26T20:56:12Z) =====
+
+===== 7. Pipeline layer: recent Glue job runs  (2026-11-26T20:56:12Z) =====
+northstar-dev-transform	1795722018.61	SUCCEEDED	120
+northstar-dev-transform	1794509976.41	SUCCEEDED	123
+northstar-dev-feature-engineer	1795722203.696	SUCCEEDED	214
+northstar-dev-feature-engineer	1794510610.276	SUCCEEDED	226
+
+===== 8. Application layer: ModelLatency p50/p95/p99 on champion (MICROSECONDS)  (2026-11-26T20:56:13Z) =====
+
+===== 9. Infrastructure layer: CPU and memory on champion (last 30 min, 5-min averages)  (2026-11-26T20:56:14Z) =====
+-- CPUUtilization
+1795724700.0	0.06266943029600766
+1795725000.0	0.062353506220435576
+1795725300.0	0.06198686655419087
+1795725600.0	0.06341117583975829
+1795725900.0	0.06374688921312097
+1795726200.0	0.06335092828040949
+-- MemoryUtilization
+1795724700.0	9.882305194805195
+1795725000.0	9.882305194805195
+1795725300.0	9.882305194805195
+1795725600.0	9.882305194805195
+1795725900.0	9.882305194805195
+1795726200.0	9.882305194805195
+
+===== 10. Alarms: threshold and state  (2026-11-26T20:56:15Z) =====
+northstar-churn-rollback-latency	ModelLatency	200000.0	OK
+
+===== 11. Dashboard  (2026-11-26T20:56:16Z) =====
+NorthStar-AI-Platform	1795726418.0
