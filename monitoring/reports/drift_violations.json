@@ -1,0 +1,63 @@
+{
+  "baseline_records": 9999,
+  "captured_records": 1,
+  "features_evaluated": 5,
+  "underpowered_window": true,
+  "drift_detected": true,
+  "violation_count": 3,
+  "violations": [
+    {
+      "feature": "days_since_last_purchase",
+      "method": "psi",
+      "value": 3.4060357176779537,
+      "threshold": 0.2,
+      "detail": "PSI 3.4060 > 0.2"
+    },
+    {
+      "feature": "purchase_frequency_30d",
+      "method": "psi",
+      "value": 6.096207126207308,
+      "threshold": 0.2,
+      "detail": "PSI 6.0962 > 0.2"
+    },
+    {
+      "feature": "avg_order_value",
+      "method": "psi",
+      "value": 7.451021149049598,
+      "threshold": 0.2,
+      "detail": "PSI 7.4510 > 0.2"
+    }
+  ],
+  "per_feature": {
+    "days_since_last_purchase": {
+      "method": "psi",
+      "threshold": 0.2,
+      "value": 3.4060357176779537,
+      "drifted": true
+    },
+    "purchase_frequency_30d": {
+      "method": "psi",
+      "threshold": 0.2,
+      "value": 6.096207126207308,
+      "drifted": true
+    },
+    "avg_order_value": {
+      "method": "psi",
+      "threshold": 0.2,
+      "value": 7.451021149049598,
+      "drifted": true
+    },
+    "category_diversity_score": {
+      "method": "ks",
+      "threshold": 0.05,
+      "value": 1.0,
+      "drifted": false
+    },
+    "total_spend_90d": {
+      "method": "ks",
+      "threshold": 0.05,
+      "value": 0.5327999999999998,
+      "drifted": false
+    }
+  }
+}

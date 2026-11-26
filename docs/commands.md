@@ -173,3 +173,19 @@ Version	Status	AUC-ROC	Precision @ 10%	Recall @ 10%	Lift 95% CI	Verdict
 1	PendingManualApproval	0.7764	0.6900	0.3136	[0.0331, 0.0731]	Baseline model
 3	PendingManualApproval	0.7662	0.6867	0.3121	[0.0212, 0.0633]	Regressed
 11	Approved	N/A (in S3)	N/A	N/A	N/A	Prior champion placeholder
+
+
+python3 -c "import pandas as pd; df = pd.read_parquet('data/features/part-00001-92f4069b-8528-453c-b698-78f8a2c274ed-c000.snappy.parquet'); print(list(df.columns))"
+
+### Lab 6
+
+1. Run evidently:
+```
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+
+python3 monitoring/run_evidently_job.py \
+  --bucket "northstar-dev-data-${ACCOUNT_ID}" \
+  --role-arn "arn:aws:iam::${ACCOUNT_ID}:role/northstar-dev-ModelMonitorExecution" \
+  --endpoint northstar-churn-prod \
+  --variant champion
+```

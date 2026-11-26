@@ -27,3 +27,8 @@ output "sagemaker_domain_id" {
   value       = module.sagemaker.domain_id
 }
 
+output "model_monitor_execution_role_arn" {
+  description = "ARN of the ModelMonitorExecution role (Lab 6)"
+  value       = module.iam.model_monitor_execution_role_arn
+}
+
