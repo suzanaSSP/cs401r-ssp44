@@ -58,10 +58,26 @@ canary: 2 files
 ===== 5. Business layer: custom metric  (2026-11-27T21:41:18Z) =====
 {
     "Label": "ChurnAlertVolume",
-    "Datapoints": []
+    "Datapoints": [
+        {
+            "Timestamp": 1795819680.0,
+            "Maximum": 600.0,
+            "Unit": "Count"
+        }
+    ]
 }
 
 ===== 6. Model layer: drift metric  (2026-11-27T21:41:18Z) =====
+{
+    "Label": "DriftDetected",
+    "Datapoints": [
+        {
+            "Timestamp": 1795819680.0,
+            "Average": 0.0,
+            "Unit": "Count"
+        }
+    ]
+}
 
 ===== 7. Pipeline layer: recent Glue job runs  (2026-11-27T21:41:19Z) =====
 northstar-dev-transform	1795722018.61	SUCCEEDED	120
