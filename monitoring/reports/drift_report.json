@@ -9,7 +9,7 @@
         "method": "psi",
         "threshold": 0.2
       },
-      "value": 3.4060357176779537
+      "value": 0.00579294765431194
     },
     {
       "id": "f60c6f59de3e84ef7bcb53ee82db2dda",
@@ -20,7 +20,7 @@
         "method": "psi",
         "threshold": 0.2
       },
-      "value": 6.096207126207308
+      "value": 0.007085347409658068
     },
     {
       "id": "ece7c9c361ae6bbdf6a7f349df26b04b",
@@ -31,7 +31,7 @@
         "method": "psi",
         "threshold": 0.2
       },
-      "value": 7.451021149049598
+      "value": 0.012036343976561536
     },
     {
       "id": "2942d9777781f4e61b9026a5f3a0ad4e",
@@ -42,7 +42,7 @@
         "method": "ks",
         "threshold": 0.05
       },
-      "value": 1.0
+      "value": 0.9360357501436751
     },
     {
       "id": "4e019117243bf940f5ef557466a0a517",
@@ -53,7 +53,7 @@
         "method": "ks",
         "threshold": 0.05
       },
-      "value": 0.5327999999999998
+      "value": 0.7719449751408656
     },
     {
       "id": "8a8b69ee77cd8773c291cf3f6f78d5f0",
@@ -63,8 +63,8 @@
         "drift_share": 0.3
       },
       "value": {
-        "count": 11.0,
-        "share": 1.0
+        "count": 0.0,
+        "share": 0.0
       }
     }
   ],

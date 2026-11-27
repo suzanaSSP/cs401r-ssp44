@@ -1,9 +1,9 @@
 Lab 6 monitoring evidence - account 042186225029
 
-===== 1. Endpoint, variants, data capture  (2026-11-26T20:56:08Z) =====
+===== 1. Endpoint, variants, data capture  (2026-11-27T21:41:13Z) =====
 {
     "Status": "InService",
-    "Config": "northstar-churn-canary-1795578904",
+    "Config": "northstar-churn-canary-1795813691",
     "Variants": [
         {
             "Name": "champion",
@@ -22,14 +22,30 @@ Lab 6 monitoring evidence - account 042186225029
     }
 }
 
-===== 2. Captured objects per variant  (2026-11-26T20:56:08Z) =====
-champion: 1 files
-canary: 1 files
+===== 2. Captured objects per variant  (2026-11-27T21:41:14Z) =====
+champion: 5 files
+canary: 2 files
 
-===== 3. Baseline in S3  (2026-11-26T20:56:09Z) =====
+===== 3. Baseline in S3  (2026-11-27T21:41:15Z) =====
 2026-11-26 12:55:45     617983 baseline.csv
 
-===== 4. Drift jobs  (2026-11-26T20:56:10Z) =====
+===== 4. Drift jobs  (2026-11-27T21:41:15Z) =====
+{
+    "Job": "nsc-evidently-1795815075",
+    "Status": "Completed",
+    "Role": "arn:aws:iam::042186225029:role/northstar-dev-ModelMonitorExecution",
+    "Instance": "ml.t3.medium",
+    "Start": 1795815122.852,
+    "End": 1795815244.788
+}
+{
+    "Job": "nsc-evidently-1795813245",
+    "Status": "Completed",
+    "Role": "arn:aws:iam::042186225029:role/northstar-dev-ModelMonitorExecution",
+    "Instance": "ml.t3.medium",
+    "Start": 1795813321.356,
+    "End": 1795813440.36
+}
 {
     "Job": "nsc-evidently-1795723644",
     "Status": "Completed",
@@ -39,45 +55,46 @@ canary: 1 files
     "End": 1795723802.722
 }
 
-===== 5. Business layer: custom metric  (2026-11-26T20:56:11Z) =====
+===== 5. Business layer: custom metric  (2026-11-27T21:41:18Z) =====
 {
     "Label": "ChurnAlertVolume",
     "Datapoints": []
 }
 
-===== 6. Model layer: drift metric  (2026-11-26T20:56:12Z) =====
+===== 6. Model layer: drift metric  (2026-11-27T21:41:18Z) =====
 
-===== 7. Pipeline layer: recent Glue job runs  (2026-11-26T20:56:12Z) =====
+===== 7. Pipeline layer: recent Glue job runs  (2026-11-27T21:41:19Z) =====
 northstar-dev-transform	1795722018.61	SUCCEEDED	120
 northstar-dev-transform	1794509976.41	SUCCEEDED	123
 northstar-dev-feature-engineer	1795722203.696	SUCCEEDED	214
 northstar-dev-feature-engineer	1794510610.276	SUCCEEDED	226
 
-===== 8. Application layer: ModelLatency p50/p95/p99 on champion (MICROSECONDS)  (2026-11-26T20:56:13Z) =====
+===== 8. Application layer: ModelLatency p50/p95/p99 on champion (MICROSECONDS)  (2026-11-27T21:41:20Z) =====
+1795812000.0	2836.006039778608	5277.693635451887	9683.048319214779
 
-===== 9. Infrastructure layer: CPU and memory on champion (last 30 min, 5-min averages)  (2026-11-26T20:56:14Z) =====
+===== 9. Infrastructure layer: CPU and memory on champion (last 30 min, 5-min averages)  (2026-11-27T21:41:20Z) =====
 -- CPUUtilization
-1795724700.0	0.06266943029600766
-1795725000.0	0.062353506220435576
-1795725300.0	0.06198686655419087
-1795725600.0	0.06341117583975829
-1795725900.0	0.06374688921312097
-1795726200.0	0.06335092828040949
+1795813800.0	130.72325328413285
+1795814100.0	0.7288706624167028
+1795814400.0	0.06588433419707455
+1795814700.0	0.07022086036584835
+1795815000.0	0.06731262346175461
+1795815300.0	0.06828397569272779
 -- MemoryUtilization
-1795724700.0	9.882305194805195
-1795725000.0	9.882305194805195
-1795725300.0	9.882305194805195
-1795725600.0	9.882305194805195
-1795725900.0	9.882305194805195
-1795726200.0	9.882305194805195
+1795813800.0	9.869931897370922
+1795814100.0	9.89393609439341
+1795814400.0	9.899306105479885
+1795814700.0	9.898761680392777
+1795815000.0	9.897945042762117
+1795815300.0	9.896905685777638
 
-===== 10. Alarms: threshold and state  (2026-11-26T20:56:15Z) =====
+===== 10. Alarms: threshold and state  (2026-11-27T21:41:22Z) =====
 northstar-churn-rollback-latency	ModelLatency	200000.0	OK
 
-===== 11. Dashboard  (2026-11-26T20:56:16Z) =====
+===== 11. Dashboard  (2026-11-27T21:41:22Z) =====
 NorthStar-AI-Platform	1795726418.0
 
-===== 12. After teardown: live API  (2026-11-26T21:11:50Z) =====
+===== 12. After teardown: live API  (2026-11-27T21:43:20Z) =====
 endpoints:               0
 running processing jobs: 0
 northstar alarms:        0

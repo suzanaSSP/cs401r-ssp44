@@ -189,3 +189,21 @@ python3 monitoring/run_evidently_job.py \
   --endpoint northstar-churn-prod \
   --variant champion
 ```
+
+2. Run evidently
+```
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+
+python3 monitoring/run_evidently_job.py \
+  --bucket "northstar-dev-data-${ACCOUNT_ID}" \
+  --role-arn "arn:aws:iam::${ACCOUNT_ID}:role/northstar-dev-ModelMonitorExecution" \
+  --endpoint northstar-churn-prod \
+  --variant champion
+```
+
+3. Deploy Endpoint
+```
+python3 deployment/configs/canary_deploy_realtime.py \
+  --model-package-arn "arn:aws:sagemaker:us-east-1:042186225029:model-package/northstar-churn-models/13" \
+  --role-arn "arn:aws:iam::042186225029:role/northstar-dev-MLEngineer"
+```

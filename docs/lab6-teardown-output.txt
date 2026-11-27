@@ -1,5 +1,5 @@
 NorthStar Lab 6 teardown - account 042186225029, region us-east-1
-started 2026-11-26T21:09:27Z
+started 2026-11-27T21:42:21Z
 
 
 [1m1 - Monitoring schedules (delete before the endpoint)[0m
@@ -13,7 +13,7 @@ started 2026-11-26T21:09:27Z
 
 [1m4 - Endpoint and its dependencies[0m
   [32mOK[0m    deleted endpoint northstar-churn-prod (this is what stops the hourly charge)
-  [32mOK[0m    deleted endpoint config northstar-churn-canary-1795578904
+  [32mOK[0m    deleted endpoint config northstar-churn-canary-1795813691
   [32mOK[0m    deleted model northstar-churn-canary
   [32mOK[0m    deleted model northstar-churn-champion
 
@@ -24,8 +24,8 @@ started 2026-11-26T21:09:27Z
   [32mOK[0m    none found
 
 [1m6 - Captured inference data (retained by design)[0m
-  [32mOK[0m    2 capture object(s) left in s3://northstar-dev-data-042186225029/datacapture/ (7-day lifecycle)
-  [32mOK[0m    5 monitoring artifact(s) retained under s3://northstar-dev-data-042186225029/monitoring/
+  [32mOK[0m    7 capture object(s) left in s3://northstar-dev-data-042186225029/datacapture/ (7-day lifecycle)
+  [32mOK[0m    13 monitoring artifact(s) retained under s3://northstar-dev-data-042186225029/monitoring/
 
 [1m7 - Verification (independent all-region sweep)[0m
   [32mOK[0m    us-east-1 clean
@@ -38,5 +38,5 @@ started 2026-11-26T21:09:27Z
   [32mOK[0m    ap-northeast-1 clean
 
 [32m[1mTEARDOWN COMPLETE - nothing is billing hourly.[0m
-finished 2026-11-26T21:10:18Z
+finished 2026-11-27T21:43:10Z
 evidence written to docs/lab6-teardown-output.txt
