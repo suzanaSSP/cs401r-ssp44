@@ -186,11 +186,11 @@
 * **Setup:** Persistent `northstar-churn-prod` endpoint running `1 × ml.t2.medium` 24/7 at `$0.056 / hr`.
 * **Daily cost:** `1 × $0.056/hr × 24 hrs = $1.344 / day` (`$40.32 / month`)
 * **Cost per 1,000 predictions:** `$1.344 ÷ 2,100 = $0.000640` per 1,000 predictions
-* *(Auto-scaling production alternative: Because `ml.t2.medium` is burstable and cannot register as an Application Auto Scaling target — as observed in Lab 5 — deploying `1 × ml.m5.large` at `$0.115 / hr` costs `$2.760 / day` → `$0.001314` per 1,000 predictions.)*
+
 
 #### Component 2: Amortized Training (`Training Cost ÷ Predictions Over Model Lifetime`)
-* **Setup:** SageMaker Pipeline trains XGBoost on `ml.m5.large` (`$0.115 / hr` on-demand; conservative vs. managed Spot used in Lab 4).
-* **Runtime & Lifetime:** Lab 4 completed in `210 s` on 10K customers; scaling conservatively to `2.1M` rows ≈ `1.0 hour` per weekly retrain (`$0.115` per run). Over a **7-day model lifetime**, the model serves `2,100,000 × 7 = 14,700,000` predictions (`14,700` thousands).
+* **Setup:** SageMaker Pipeline trains XGBoost on `ml.m5.large` (`$0.115 / hr` on-demand; conservative vs. managed Spot).
+* **Runtime & Lifetime:** Completed in `210 s` on 10K customers; scaling conservatively to `2.1M` rows ≈ `1.0 hour` per weekly retrain (`$0.115` per run). Over a **7-day model lifetime**, the model serves `2,100,000 × 7 = 14,700,000` predictions.
 * **Daily amortized cost:** `$0.115 ÷ 7 = $0.0164 / day` (`$0.49 / month`)
 * **Cost per 1,000 predictions:** `$0.115 ÷ 14,700 = $0.000008` per 1,000 predictions
 * *(With monthly 30-day retraining across `63M` predictions, amortized training drops to `$0.000002` per 1,000.)*
@@ -241,7 +241,7 @@
 
 #### Budget Comparison & Strategic Implications (vs. `$85,000/month` Budget)
 
-At **`$37,231/month`** (**43.8%** of NorthStar's `$85,000/month` AI platform budget — and only **`$11,631/month`**, or **13.7%**, in AWS cloud and API spend), the full three-system platform sits **`$47,769/month` under budget**. That large gap is a **key architectural finding**, not a modeling error, and it tells NorthStar exactly which decisions actually matter:
+At **`$37,231/month`** (**43.8%** of NorthStar's `$85,000/month` AI platform budget — and only **`$11,631/month`**, or **13.7%**, in AWS cloud and API spend), the full three-system platform sits **`$47,769/month` under budget**. That large gap is a **key architectural finding**, and it tells NorthStar exactly which decisions actually matter:
 
 1. **Stop micro-optimizing tabular ML infrastructure:** All Churn compute (`$40.32/mo` endpoint + `$5.09/mo` training) and Glue ETL (`$52.80/mo`) combined total `< $100/month` (`< 0.3%` of total spend). Spending even 20 hours of `$80/hr` engineering time (`$1,600`) to shave `$50/month` off SageMaker instances has a 32-month payback. NorthStar should immediately upgrade `northstar-churn-prod` from burstable `ml.t2.medium` to `2× ml.m5.large` (`+$125/mo`) to gain Application Auto Scaling and high availability.
 2. **Engineering productivity (`68.8%` of total cost) is the #1 cost lever:** Human labor (`$25,600/mo`) exceeds the entire AWS + Bedrock bill by more than 2×. Decisions that reduce ongoing manual toil — automated CI/CD gates, automated drift/canary rollback, and unified logging — create far greater economic return than cloud instance tuning.
